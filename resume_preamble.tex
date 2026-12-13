@@ -1,0 +1,54 @@
+% Shared preamble for Mohit Goyal's one-page resumes.
+% Single column, Times-style serif, no tables, graphics or page headers,
+% so applicant tracking systems read the text in order.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgtermes}
+\usepackage[top=0.6in, bottom=0.6in, left=0.65in, right=0.65in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = *}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+% No line breaks inside words or after explicit hyphens, so text extraction keeps compounds intact.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+% Body text at 10.5pt.
+\AtBeginDocument{\fontsize{10.5}{12.9}\selectfont}
+
+% Section heading: bold capitals with a rule underneath.
+\titleformat{\section}{\fontsize{11.5}{13.5}\selectfont\bfseries}{}{0pt}{\MakeUppercase}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\setlist[itemize]{leftmargin=1.25em, itemsep=2.5pt, topsep=3pt, partopsep=0pt, parsep=0pt, label=\textbullet}
+
+% Contact block sits in the document body, not a page header.
+\newcommand{\resumeheader}{%
+  \begin{center}
+    {\fontsize{19}{22}\selectfont\bfseries MOHIT GOYAL}\par\vspace{4pt}
+    Gurugram, India \textbar{} +91-9815437294 \textbar{}
+    \href{mailto:mohitgoyal1309@gmail.com}{mohitgoyal1309@gmail.com} \textbar{}
+    \href{https://www.linkedin.com/in/mohit-goyal-mohi/}{linkedin.com/in/mohit-goyal-mohi}
+  \end{center}\vspace{-6pt}}
+
+% One block per employer: \role{Company}{Location}{Title}{Dates}
+\newcommand{\role}[4]{%
+  \vspace{5pt}%
+  \textbf{#1} \textbar{} #2 \hfill #4\par
+  \textit{#3}\par}
+
+\newcommand{\education}{%
+  \section{Education}
+  \textbf{Institute of Management Technology (IMT CDL)}, Ghaziabad \hfill Jul 2025 -- Jul 2027\par
+  \textit{Master of Business Administration (PGDM), Marketing and Analytics (Online)}\par\vspace{3pt}
+  \textbf{Panjab University}, Chandigarh \hfill Jul 2021 -- May 2024\par
+  \textit{Bachelor of Business Administration (BBA), Marketing and Management}\par}
